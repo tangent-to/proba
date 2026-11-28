@@ -10,6 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- grad is accepted from 0.3.2 up to 0.4, instead of exactly 0.3.2, so npm
+  installs one copy shared with nn and ds. With the exact pin, a package on
+  grad 0.4 got a second copy for proba, and `logDensity` took that
+  package's Vars for constants: their gradient was silently zero.
+
 ### Fixed
 
 - Binomial and Poisson quantile searches use overflow-safe midpoint arithmetic
