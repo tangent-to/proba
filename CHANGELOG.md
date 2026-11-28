@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `rng.getState()` and `rng.setState(state)`: a generator's position as JSON
+  data, so a computation can be saved and resume its draws exactly; nn's
+  training checkpoints use it.
+
 ### Changed
 - grad is accepted from 0.3.2 up to 0.4, instead of exactly 0.3.2, so npm
   installs one copy shared with nn and ds. With the exact pin, a package on

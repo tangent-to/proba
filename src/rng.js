@@ -7,8 +7,12 @@
 /**
  * Create a seedable RNG.
  *
+ * `getState()` returns the generator's position as plain JSON data, and
+ * `setState(state)` puts a generator there, so a long computation (a training
+ * run) can stop, be saved, and resume drawing exactly where it left off.
+ *
  * @param {number} [seed] - Any finite number; omit for a time-based seed
- * @returns {Object} {float, int, normal, seed}
+ * @returns {Object} {float, int, normal, seed, getState, setState}
  */
 export function createRng(seed = Date.now()) {
   // splitmix32 to spread the seed into four non-zero 32-bit words
@@ -67,5 +71,23 @@ export function createRng(seed = Date.now()) {
     return u * mul;
   }
 
-  return { float, int, normal, seed };
+  /** The position: the four state words and Box–Muller's spare, as JSON data. */
+  function getState() {
+    return { kind: 'xoshiro128**', s: [s0, s1, s2, s3], spare };
+  }
+
+  /** Move to a position `getState` returned, from this or any other generator. */
+  function setState(state) {
+    const words = state?.s;
+    if (state?.kind !== 'xoshiro128**' || !Array.isArray(words) || words.length !== 4 ||
+      !words.every((w) => Number.isInteger(w) && w >= 0 && w <= 0xffffffff) ||
+      (words[0] | words[1] | words[2] | words[3]) === 0 ||
+      !(state.spare === null || Number.isFinite(state.spare))) {
+      throw new Error('setState: expected a state from getState()');
+    }
+    [s0, s1, s2, s3] = words.map((w) => w >>> 0);
+    spare = state.spare;
+  }
+
+  return { float, int, normal, seed, getState, setState };
 }
