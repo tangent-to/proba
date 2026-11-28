@@ -73,7 +73,8 @@ export function createRng(seed = Date.now()) {
 
   /** The position: the four state words and Box–Muller's spare, as JSON data. */
   function getState() {
-    return { kind: 'xoshiro128**', s: [s0, s1, s2, s3], spare };
+    // XOR leaves the words as signed 32-bit integers; the same bits, written unsigned.
+    return { kind: 'xoshiro128**', s: [s0 >>> 0, s1 >>> 0, s2 >>> 0, s3 >>> 0], spare };
   }
 
   /** Move to a position `getState` returned, from this or any other generator. */

@@ -14,6 +14,18 @@ describe('rng state', () => {
     expect([b.normal(), b.float(), b.int(), b.normal()]).toEqual(ahead);
   });
 
+  it('writes unsigned words, after the XORs have made them signed, and reads them back', () => {
+    const a = createRng(7);
+    for (let i = 0; i < 1000; i++) {
+      a.int();
+      const st = a.getState();
+      expect(st.s.every((w) => Number.isInteger(w) && w >= 0 && w <= 0xffffffff)).toBe(true);
+    }
+    const b = createRng(0);
+    b.setState(a.getState());
+    expect(Array.from({ length: 5 }, () => b.int())).toEqual(Array.from({ length: 5 }, () => a.int()));
+  });
+
   it('refuses a state it did not write', () => {
     const r = createRng(3);
     expect(() => r.setState({ kind: 'xoshiro128**', s: [0, 0, 0, 0], spare: null })).toThrow(/expected a state from getState/);
