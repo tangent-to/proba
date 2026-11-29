@@ -1,6 +1,6 @@
 {
   "name": "@tangent/proba",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "exports": "./src/index.js",
   "publish": {
     "include": [
@@ -8,7 +8,9 @@
       "README.md",
       "CONTRACT.md",
       "LICENSE",
-      "CHANGELOG.md"
+      "CHANGELOG.md",
+      "llms.txt",
+      "llms-full.txt"
     ],
     "exclude": [
       "**/*.test.js"
