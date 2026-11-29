@@ -34,8 +34,18 @@ function gammaSample(shape, rng) {
 }
 
 /**
- * F distribution, parameterized {d1, d2} with numerator and denominator
- * degrees of freedom d1 > 0 and d2 > 0. Support is (0, infinity).
+ * F (Fisher-Snedecor) distribution with numerator and denominator degrees of
+ * freedom `d1` > 0 and `d2` > 0.
+ *
+ * Support: (0, Infinity). The mean is NaN for d2 <= 2; the variance is
+ * Infinity for 2 < d2 <= 4 and NaN for d2 <= 2. A `Distribution`: logpdf, pdf,
+ * cdf, quantile, dlogpdf, logDensity, sample, sampleN, mean, variance,
+ * support, validate.
+ *
+ * @type {import('./index.js').Distribution<{ d1: number, d2: number },
+ *   { dx: number, dd1: number, dd2: number }>}
+ * @example
+ * f.cdf(3, { d1: 5, d2: 10 }); // 0.9344424379061559
  */
 export const f = Object.freeze({
   name: 'f',

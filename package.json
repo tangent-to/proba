@@ -6,8 +6,10 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "browser": "./dist/index.js",
+  "types": "./types/index.d.ts",
   "exports": {
     ".": {
+      "types": "./types/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     }
@@ -18,18 +20,22 @@
     "README.md",
     "CONTRACT.md",
     "LICENSE",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "types",
+    "llms.txt",
+    "llms-full.txt"
   ],
   "scripts": {
-    "prepare": "npm run build:browser",
+    "prepare": "npm run build:browser && npm run build:docs",
     "test": "vitest",
     "test:run": "vitest run",
     "test:scipy": "uv run --with scipy python3 tests_compare-to-scipy/compare_with_scipy.py",
     "build:browser": "esbuild src/index.js --bundle --platform=browser --format=esm --target=es2020 --outfile=dist/index.js --sourcemap --minify --keep-names --external:@tangent.to/*",
     "jsr:publish": "deno publish --allow-dirty",
     "jsr:publish:dry-run": "deno publish --dry-run --allow-dirty",
-    "version": "node scripts/sync-version.mjs && git add deno.json",
-    "deno:check": "deno check src/index.js"
+    "version": "node scripts/sync-version.mjs && git add deno.json src/version.js",
+    "deno:check": "deno check src/index.js",
+    "build:docs": "node scripts/docs.mjs"
   },
   "keywords": [
     "probability",
@@ -56,6 +62,7 @@
   },
   "devDependencies": {
     "esbuild": "^0.25.11",
+    "typescript": "^6.0.3",
     "vitest": "^1.6.0"
   }
 }

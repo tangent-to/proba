@@ -25,8 +25,16 @@ function logpdf(x, { mu, sigma }) {
 }
 
 /**
- * Log-normal distribution: exp(X) where X ~ Normal(mu, sigma). Parameterized
- * {mu, sigma} with sigma > 0. Support is (0, infinity).
+ * Log-normal distribution: ln X ~ Normal(`mu`, `sigma`), so `mu` and
+ * `sigma` > 0 are the mean and standard deviation of ln X, not of X.
+ *
+ * Support: (0, Infinity). A `Distribution`: logpdf, pdf, cdf, quantile,
+ * dlogpdf, logDensity, sample, sampleN, mean, variance, support, validate.
+ *
+ * @type {import('./index.js').Distribution<{ mu: number, sigma: number },
+ *   { dx: number, dmu: number, dsigma: number }>}
+ * @example
+ * lognormal.mean({ mu: 0, sigma: 1 }); // 1.6487212707001282, exp(mu + sigma^2/2)
  */
 export const lognormal = Object.freeze({
   name: 'lognormal',

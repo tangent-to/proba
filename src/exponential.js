@@ -15,12 +15,20 @@ function logpdf(x, { lambda }) {
   return Math.log(lambda) - lambda * x;
 }
 
-/**
- * Exponential distribution, parameterized {lambda} with rate lambda > 0.
- * Support is [0, infinity).
- */
 import * as density from './density.js';
 
+/**
+ * Exponential distribution with rate `lambda` > 0 (mean 1/lambda; not the
+ * scale).
+ *
+ * Support: [0, Infinity). A `Distribution`: logpdf, pdf, cdf, quantile,
+ * dlogpdf, logDensity, sample, sampleN, mean, variance, support, validate.
+ *
+ * @type {import('./index.js').Distribution<{ lambda: number },
+ *   { dx: number, dlambda: number }>}
+ * @example
+ * exponential.cdf(1, { lambda: 2 }); // 0.8646647167633873
+ */
 export const exponential = Object.freeze({
   name: 'exponential',
   kind: 'continuous',

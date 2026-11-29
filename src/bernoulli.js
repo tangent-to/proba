@@ -5,6 +5,18 @@
 
 import * as density from './density.js';
 
+/**
+ * Bernoulli distribution: 1 with probability `p`, else 0, with `p` in [0, 1].
+ *
+ * Support: {0, 1}. Discrete: logpdf and pdf are the log pmf and pmf, and
+ * dlogpdf has no dx. A `Distribution`: logpdf, pdf, cdf, quantile, dlogpdf,
+ * logDensity, sample, sampleN, mean, variance, support, validate.
+ *
+ * @type {import('./index.js').Distribution<{ p: number },
+ *   { dp: number }>}
+ * @example
+ * bernoulli.pdf(1, { p: 0.3 }); // 0.29999999999999993
+ */
 export const bernoulli = Object.freeze({
   name: 'bernoulli',
   kind: 'discrete',

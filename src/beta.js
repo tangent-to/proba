@@ -35,8 +35,16 @@ function logpdf(x, { alpha, beta }) {
 }
 
 /**
- * Beta distribution, parameterized {alpha, beta} with shape parameters
- * alpha > 0 and beta > 0. Support is the open interval (0, 1).
+ * Beta distribution with shape parameters `alpha` > 0 and `beta` > 0 (mean
+ * alpha/(alpha+beta)).
+ *
+ * Support: (0, 1). A `Distribution`: logpdf, pdf, cdf, quantile, dlogpdf,
+ * logDensity, sample, sampleN, mean, variance, support, validate.
+ *
+ * @type {import('./index.js').Distribution<{ alpha: number, beta: number },
+ *   { dx: number, dalpha: number, dbeta: number }>}
+ * @example
+ * beta.cdf(0.5, { alpha: 2, beta: 3 }); // 0.6875000000000007
  */
 export const beta = Object.freeze({
   name: 'beta',

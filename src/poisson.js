@@ -7,8 +7,16 @@ import { lgamma, gammaincc } from './special.js';
 import * as density from './density.js';
 
 /**
- * Poisson distribution, parameterized {lambda} with rate lambda > 0. Support
- * is the non-negative integers {0, 1, 2, ...}.
+ * Poisson distribution with rate (and mean) `lambda` > 0.
+ *
+ * Support: {0, 1, 2, ...}. Discrete: logpdf and pdf are the log pmf and pmf,
+ * and dlogpdf has no dx. A `Distribution`: logpdf, pdf, cdf, quantile,
+ * dlogpdf, logDensity, sample, sampleN, mean, variance, support, validate.
+ *
+ * @type {import('./index.js').Distribution<{ lambda: number },
+ *   { dlambda: number }>}
+ * @example
+ * poisson.cdf(2, { lambda: 3 }); // 0.4231900811268444
  */
 export const poisson = Object.freeze({
   name: 'poisson',

@@ -34,8 +34,18 @@ function gammaSample(shape, rng) {
 }
 
 /**
- * Student's t distribution, parameterized {nu} with degrees of freedom nu > 0.
- * Support is the whole real line.
+ * Student's t distribution with `nu` > 0 degrees of freedom, location `mu` and
+ * scale `sigma` > 0 (not the standard deviation).
+ *
+ * Support: the real line. The mean is NaN for nu <= 1; the variance, sigma^2
+ * nu/(nu-2), is Infinity for 1 < nu <= 2 and NaN for nu <= 1. A
+ * `Distribution`: logpdf, pdf, cdf, quantile, dlogpdf, logDensity, sample,
+ * sampleN, mean, variance, support, validate.
+ *
+ * @type {import('./index.js').Distribution<{ nu: number, mu: number, sigma: number },
+ *   { dx: number, dnu: number, dmu: number, dsigma: number }>}
+ * @example
+ * studentT.quantile(0.975, { nu: 10, mu: 0, sigma: 1 }); // 2.228138851986275
  */
 export const studentT = Object.freeze({
   name: 'studentT',

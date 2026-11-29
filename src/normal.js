@@ -22,8 +22,16 @@ function logpdf(x, { mu, sigma }) {
 }
 
 /**
- * Normal (Gaussian) distribution, parameterized {mu, sigma} with mean mu and
- * standard deviation sigma > 0. Support is the whole real line.
+ * Normal (Gaussian) distribution with mean `mu` and standard deviation
+ * `sigma` > 0 (not the variance).
+ *
+ * Support: the real line. A `Distribution`: logpdf, pdf, cdf, quantile,
+ * dlogpdf, logDensity, sample, sampleN, mean, variance, support, validate.
+ *
+ * @type {import('./index.js').Distribution<{ mu: number, sigma: number },
+ *   { dx: number, dmu: number, dsigma: number }>}
+ * @example
+ * normal.cdf(1.96, { mu: 0, sigma: 1 }); // 0.9750021048517796
  */
 export const normal = Object.freeze({
   name: 'normal',

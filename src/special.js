@@ -53,7 +53,7 @@ export function lgamma(x) {
 
 /**
  * Digamma function ψ(x) = d/dx ln Γ(x).
- * Recurrence to push the argument above 6, then the asymptotic series.
+ * Recurrence to push the argument to 10 or more, then the asymptotic series.
  *
  * @param {number} x
  * @returns {number}
@@ -395,7 +395,7 @@ const ACK_D = [
  * Inverse standard normal CDF (probit), Acklam's approximation refined
  * with one Halley step against erfc — accurate to full double precision.
  *
- * @param {number} p - Probability in (0, 1)
+ * @param {number} p - Probability in [0, 1]; 0 and 1 give -Infinity and Infinity
  * @returns {number} z with Φ(z) = p
  */
 export function normalQuantile(p) {

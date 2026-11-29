@@ -15,12 +15,20 @@ function logpdf(x, { low, high }) {
   return -Math.log(high - low);
 }
 
-/**
- * Continuous uniform distribution, parameterized {low, high} with low < high.
- * Support is the interval [low, high].
- */
 import * as density from './density.js';
 
+/**
+ * Continuous uniform distribution on [`low`, `high`], with `low` < `high`.
+ *
+ * Support: [low, high], endpoints included. A `Distribution`: logpdf, pdf,
+ * cdf, quantile, dlogpdf, logDensity, sample, sampleN, mean, variance,
+ * support, validate.
+ *
+ * @type {import('./index.js').Distribution<{ low: number, high: number },
+ *   { dx: number, dlow: number, dhigh: number }>}
+ * @example
+ * uniform.quantile(0.25, { low: 0, high: 10 }); // 2.5
+ */
 export const uniform = Object.freeze({
   name: 'uniform',
   kind: 'continuous',

@@ -8,9 +8,18 @@ import { lchoose, betainc } from './special.js';
 import * as density from './density.js';
 
 /**
- * Binomial distribution: successes in n independent trials. Parameterized
- * {n, p} with trial count n and success probability p in [0, 1]. Support is
- * the integers {0, 1, ..., n}.
+ * Binomial distribution: successes in `n` independent trials (`n` a
+ * non-negative integer), each succeeding with probability `p` in [0, 1].
+ *
+ * Support: {0, 1, ..., n}. Discrete: logpdf and pdf are the log pmf and pmf,
+ * and dlogpdf gives only dp (no dx, no dn). A `Distribution`: logpdf, pdf,
+ * cdf, quantile, dlogpdf, logDensity, sample, sampleN, mean, variance,
+ * support, validate.
+ *
+ * @type {import('./index.js').Distribution<{ n: number, p: number },
+ *   { dp: number }>}
+ * @example
+ * binomial.cdf(3, { n: 10, p: 0.5 }); // 0.17187500000000025
  */
 export const binomial = Object.freeze({
   name: 'binomial',

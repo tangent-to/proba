@@ -35,8 +35,16 @@ function gammaSample(shape, rng) {
 }
 
 /**
- * Chi-squared distribution, parameterized {k} with degrees of freedom k > 0.
- * Support is (0, infinity).
+ * Chi-squared distribution with `k` > 0 degrees of freedom (not necessarily an
+ * integer).
+ *
+ * Support: (0, Infinity). A `Distribution`: logpdf, pdf, cdf, quantile,
+ * dlogpdf, logDensity, sample, sampleN, mean, variance, support, validate.
+ *
+ * @type {import('./index.js').Distribution<{ k: number },
+ *   { dx: number, dk: number }>}
+ * @example
+ * chi2.quantile(0.95, { k: 3 }); // 7.814727903251177
  */
 export const chi2 = Object.freeze({
   name: 'chi2',

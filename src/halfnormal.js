@@ -23,8 +23,16 @@ function logpdf(x, { sigma }) {
 }
 
 /**
- * Half-normal distribution, the absolute value of a zero-mean normal.
- * Parameterized {sigma} with scale sigma > 0. Support is [0, infinity).
+ * Half-normal distribution: |Z| with Z ~ Normal(0, `sigma`), `sigma` > 0 the
+ * standard deviation of Z.
+ *
+ * Support: [0, Infinity). A `Distribution`: logpdf, pdf, cdf, quantile,
+ * dlogpdf, logDensity, sample, sampleN, mean, variance, support, validate.
+ *
+ * @type {import('./index.js').Distribution<{ sigma: number },
+ *   { dx: number, dsigma: number }>}
+ * @example
+ * halfnormal.mean({ sigma: 1 }); // 0.7978845608028654, sigma * sqrt(2/pi)
  */
 export const halfnormal = Object.freeze({
   name: 'halfnormal',

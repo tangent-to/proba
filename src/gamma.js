@@ -59,8 +59,16 @@ function sampleGammaUnitRate(alpha, rng) {
 }
 
 /**
- * Gamma distribution, parameterized {alpha, beta} with shape alpha > 0 and
- * rate beta > 0. Support is (0, infinity).
+ * Gamma distribution with shape `alpha` > 0 and rate `beta` > 0 (mean
+ * alpha/beta; scipy's scale is 1/beta).
+ *
+ * Support: (0, Infinity). A `Distribution`: logpdf, pdf, cdf, quantile,
+ * dlogpdf, logDensity, sample, sampleN, mean, variance, support, validate.
+ *
+ * @type {import('./index.js').Distribution<{ alpha: number, beta: number },
+ *   { dx: number, dalpha: number, dbeta: number }>}
+ * @example
+ * gamma.quantile(0.95, { alpha: 2, beta: 0.5 }); // 9.487729036781156
  */
 export const gamma = Object.freeze({
   name: 'gamma',

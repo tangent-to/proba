@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `rng.getState()` and `rng.setState(state)`: a generator's position as JSON
   data, so a computation can be saved and resume its draws exactly; nn's
   training checkpoints use it.
+- Type definitions, generated from the JSDoc.
+- `help(name)` returns an export's documentation, for notebooks and coding
+  assistants; `llms.txt` and `llms-full.txt` ship with the package.
 
 ### Changed
 - grad is accepted from 0.3.2 up to 0.4, instead of exactly 0.3.2, so npm

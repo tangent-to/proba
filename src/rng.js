@@ -1,18 +1,21 @@
 /**
- * Seedable pseudo-random number generation: xoshiro128** seeded through
- * splitmix32. Deterministic across platforms, fast, and good enough for
- * statistical simulation (not for cryptography).
- */
-
-/**
- * Create a seedable RNG.
+ * Create a seeded random number generator, the `rng` that `sample` and
+ * `sampleN` take.
+ *
+ * xoshiro128** seeded through splitmix32: deterministic across platforms,
+ * fast, and good enough for statistical simulation (not for cryptography).
  *
  * `getState()` returns the generator's position as plain JSON data, and
  * `setState(state)` puts a generator there, so a long computation (a training
  * run) can stop, be saved, and resume drawing exactly where it left off.
  *
- * @param {number} [seed] - Any finite number; omit for a time-based seed
- * @returns {Object} {float, int, normal, seed, getState, setState}
+ * @param {number} [seed=Date.now()] - any number, reduced to an unsigned
+ *   32-bit integer (`seed >>> 0`)
+ * @returns {import('./index.js').Rng} `{ float, int, normal, seed, getState, setState }`
+ * @example
+ * const rng = createRng(42);
+ * rng.float();                          // 0.15377165154351735
+ * normal.sampleN({ mu: 0, sigma: 1 }, rng, 1000); // 1000 draws, the same on every run
  */
 export function createRng(seed = Date.now()) {
   // splitmix32 to spread the seed into four non-zero 32-bit words

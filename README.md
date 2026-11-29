@@ -24,6 +24,9 @@ npm install @tangent.to/proba     # npm
 deno add jsr:@tangent/proba       # Deno / JSR
 ```
 
+Types ship with the package. In a notebook, `await help('normal')` returns
+an export's documentation; `llms-full.txt` in the package holds all of it.
+
 ## Usage
 
 ```javascript
