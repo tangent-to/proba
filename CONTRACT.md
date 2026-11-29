@@ -1,7 +1,6 @@
 # The distribution contract
 
-Every distribution in `proba` is a **frozen plain object** (not a class —
-consumers duck-type against this shape; see the tangent suite conventions).
+Every distribution in `proba` is a frozen plain object with this shape.
 
 ```js
 export const normal = Object.freeze({
@@ -34,21 +33,20 @@ export const normal = Object.freeze({
   sample(params, rng),           // one draw using rng from createRng()
   sampleN(params, rng, n),       // Array of n draws
 
-  mean(params),                  // may be NaN where undefined (e.g. Cauchy-like)
+  mean(params),                  // NaN where undefined (Student t nu <= 1, F d2 <= 2)
   variance(params),
 });
 ```
 
 Rules:
 
-- **Parameterizations follow the Bayesian-textbook convention** (what PyMC
-  and Stan use), NOT scipy's loc/scale everywhere:
+- **Parameterizations follow PyMC and Stan**, not scipy's loc/scale:
   - normal {mu, sigma} · lognormal {mu, sigma} (log-scale params) ·
     halfnormal {sigma} · uniform {low, high} · exponential {lambda} (rate) ·
     gamma {alpha, beta} (shape, RATE) · beta {alpha, beta} ·
     studentT {nu, mu, sigma} · chi2 {k} · f {d1, d2} ·
     bernoulli {p} · binomial {n, p} · poisson {lambda}
-  - The scipy comparison suite documents the mapping for each.
+  - The scipy mapping for each is in `tests_compare-to-scipy/compare_with_scipy.py`.
 - **logpdf is the source of truth**: pdf = exp(logpdf); never implement pdf
   separately.
 - **logDensity is logpdf on the tape**: the same formula in grad ops, in
@@ -56,20 +54,19 @@ Rules:
   Inside the support, on plain numbers, it must agree with `logpdf`, and its
   gradients through grad must agree with `dlogpdf`, in `x` and in every
   parameter (tested). It does not branch on the support, since a branch on a
-  `Var` is not differentiable; a sampler keeps its values inside by
-  construction, and observed data is the caller's to validate. It is
-  elementwise: callers reduce.
+  `Var` is not differentiable (`uniform` with numeric bounds is the one
+  exception); observed data is the caller's to validate. It is elementwise:
+  callers reduce.
 - **dlogpdf derivative names**: `d` + parameter name (`dmu`, `dsigma`,
-  `dalpha`, ...) plus `dx` for continuous distributions. These are what mc's
-  HMC/NUTS consume; they must match `numericalGradient` of logpdf to ~1e-6
-  (tested).
+  `dalpha`, ...) plus `dx` for continuous distributions. They must match
+  central finite differences of logpdf to 1e-5 relative (tested).
 - **Numerics**: route all cdf/quantile through `src/special.js`
   (lgamma, gammainc, betainc, erf, normalQuantile, ... and their inverses).
   Do not hand-roll approximations in distribution files.
-- **Validation**: `logpdf`/`cdf`/`quantile`/`sample` call `validate(params)`
-  is NOT required per-call (hot paths); `validate` exists for consumers to
-  call at model-build time. Out-of-support x must still return -Infinity/0/1
-  correctly without throwing.
+- **Validation**: `logpdf`, `cdf`, `quantile` and `sample` do not call
+  `validate(params)` (hot paths); consumers call it once, at model-build
+  time. Out-of-support x must still return -Infinity/0/1 correctly without
+  throwing.
 - **Edge cases are part of the contract**: logpdf at support boundaries,
   p = 0 and p = 1 quantiles (return support endpoints, possibly ±Infinity),
   degenerate-adjacent parameters (sigma very small, p near 0/1) must not
