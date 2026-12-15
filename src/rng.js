@@ -11,7 +11,7 @@
  *
  * @param {number} [seed=Date.now()] - any number, reduced to an unsigned
  *   32-bit integer (`seed >>> 0`)
- * @returns {import('./index.js').Rng} `{ float, int, normal, seed, getState, setState }`
+ * @returns {import('./index.js').Rng} `{ float, int, normal, shuffle, seed, getState, setState }`
  * @example
  * const rng = createRng(42);
  * rng.float();                          // 0.15377165154351735
@@ -74,6 +74,19 @@ export function createRng(seed = Date.now()) {
     return u * mul;
   }
 
+  /**
+   * A shuffled copy of `array` (Fisher–Yates, drawing with `float`). The array
+   * itself is left as it is: shuffling the rows a notebook goes on using would
+   * pair them wrongly afterwards, without an error.
+   */
+  function shuffle(array) {
+    const out = Array.from(array);
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(float() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  }
   /** The position: the four state words and Box–Muller's spare, as JSON data. */
   function getState() {
     // XOR leaves the words as signed 32-bit integers; the same bits, written unsigned.
@@ -93,5 +106,5 @@ export function createRng(seed = Date.now()) {
     spare = state.spare;
   }
 
-  return { float, int, normal, seed, getState, setState };
+  return { float, int, normal, shuffle, seed, getState, setState };
 }

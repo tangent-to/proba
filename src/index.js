@@ -70,6 +70,7 @@ export { version } from './version.js';
  * @property {() => number} float uniform in [0, 1), 53-bit resolution
  * @property {() => number} int uniform unsigned 32-bit integer
  * @property {() => number} normal standard normal draw
+ * @property {<T>(array: ArrayLike<T>) => T[]} shuffle a shuffled copy, the array left as it is
  * @property {number} seed the seed it was created with
  * @property {() => RngState} getState its position, as JSON data
  * @property {(state: RngState) => void} setState move to a position from `getState`, of this

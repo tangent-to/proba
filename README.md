@@ -81,7 +81,7 @@ gradients are silently zero.
 | --- | --- |
 | `normal`, `uniform`, `exponential`, `lognormal`, `halfnormal`, `gamma`, `beta`, `studentT`, `chi2`, `f`, `bernoulli`, `binomial`, `poisson` | distribution objects ([CONTRACT.md](./CONTRACT.md)) |
 | `distributions` | the same, keyed by name |
-| `createRng(seed?)` | `{ float, int, normal, seed, getState, setState }`; `getState()` returns JSON that `setState` resumes from |
+| `createRng(seed?)` | `{ float, int, normal, shuffle, seed, getState, setState }`; `shuffle(array)` returns a shuffled copy; `getState()` returns JSON that `setState` resumes from |
 | `special` | `lgamma`, `digamma`, `lbeta`, `lchoose`, `gammainc`, `gammaincc`, `gammaincInv`, `betainc`, `betaincInv`, `erf`, `erfc`, `normalCdf`, `normalQuantile` |
 
 ## Validation

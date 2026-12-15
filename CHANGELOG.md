@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+
+- `rng.shuffle(array)` returns a shuffled copy (Fisher–Yates on `float`), and leaves the array as it is.
+
+### Added
 - `rng.getState()` and `rng.setState(state)`: a generator's position as JSON
   data, so a computation can be saved and resume its draws exactly; nn's
   training checkpoints use it.

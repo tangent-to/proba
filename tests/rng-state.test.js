@@ -33,3 +33,27 @@ describe('rng state', () => {
     expect(() => r.setState(null)).toThrow(/expected a state/);
   });
 });
+
+describe('shuffle', () => {
+  it('returns a permutation and leaves the array as it is', () => {
+    const rng = createRng(42);
+    const rows = Array.from({ length: 50 }, (_, i) => i);
+    const copy = rows.slice();
+    const shuffled = rng.shuffle(rows);
+    expect(rows).toEqual(copy);
+    expect(shuffled).not.toEqual(rows);
+    expect(shuffled.slice().sort((a, b) => a - b)).toEqual(rows);
+  });
+
+  it('is reproducible from the seed', () => {
+    expect(createRng(7).shuffle('abcdefgh')).toEqual(createRng(7).shuffle('abcdefgh'));
+  });
+
+  it('puts each element in each position about equally often', () => {
+    const rng = createRng(1);
+    const counts = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+    const n = 40000;
+    for (let k = 0; k < n; k++) rng.shuffle([0, 1, 2, 3]).forEach((v, pos) => counts[v][pos]++);
+    for (const row of counts) for (const c of row) expect(Math.abs(c / n - 0.25)).toBeLessThan(0.01);
+  });
+});
